@@ -11,8 +11,8 @@ interface StatCardProps {
 
 const accentMap = {
   primary: "bg-primary/15 text-primary",
-  success: "bg-success/15 text-success",
-  warning: "bg-warning/20 text-warning-foreground",
+  success: "bg-accent text-accent-foreground",
+  warning: "bg-accent text-accent-foreground",
   destructive: "bg-destructive/15 text-destructive",
 } as const;
 
