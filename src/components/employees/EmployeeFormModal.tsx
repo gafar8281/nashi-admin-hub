@@ -20,6 +20,7 @@ const schema = z.object({
   jobTitle: z.string().trim().min(2, "Job title is required").max(60),
   branch: z.enum(["Downtown", "Marina", "Old City"]),
   monthlyTarget: z.number().min(0, "Must be ≥ 0").max(10_000_000),
+  achieved: z.number().min(0, "Must be ≥ 0"),
   email: z.string().trim().email("Invalid email").max(120),
   contact: z.string().trim().min(5, "Contact is required").max(30),
   password: z.string().min(4, "At least 4 characters").max(60),
@@ -29,7 +30,7 @@ interface Props {
   open: boolean;
   onOpenChange: (o: boolean) => void;
   employee?: Employee | null;
-  onSubmit: (data: Omit<Employee, "id" | "achieved">) => void;
+  onSubmit: (data: Omit<Employee, "id">) => void;
 }
 
 const empty = {
@@ -37,6 +38,7 @@ const empty = {
   jobTitle: "Salesman",
   branch: "Downtown" as Branch,
   monthlyTarget: 180000,
+  achieved: 0,
   email: "",
   contact: "",
   password: "",
@@ -53,14 +55,15 @@ export function EmployeeFormModal({ open, onOpenChange, employee, onSubmit }: Pr
       setForm(
         employee
           ? {
-              name: employee.name,
-              jobTitle: employee.jobTitle,
-              branch: employee.branch,
-              monthlyTarget: employee.monthlyTarget,
-              email: employee.email,
-              contact: employee.contact,
-              password: employee.password,
-            }
+            name: employee.name,
+            jobTitle: employee.jobTitle,
+            branch: employee.branch,
+            monthlyTarget: employee.monthlyTarget,
+            achieved: employee.achieved,
+            email: employee.email,
+            contact: employee.contact,
+            password: employee.password,
+          }
           : empty,
       );
       setErrors({});
@@ -117,7 +120,7 @@ export function EmployeeFormModal({ open, onOpenChange, employee, onSubmit }: Pr
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="target">Monthly target (AED)</Label>
+              <Label htmlFor="target">Monthly target (SAR)</Label>
               <Input
                 id="target"
                 type="number"
@@ -125,6 +128,16 @@ export function EmployeeFormModal({ open, onOpenChange, employee, onSubmit }: Pr
                 onChange={(e) => setForm({ ...form, monthlyTarget: Number(e.target.value) })}
               />
               {errors.monthlyTarget && <p className="text-xs text-destructive">{errors.monthlyTarget}</p>}
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="achieved">Achieved (SAR)</Label>
+              <Input
+                id="achieved"
+                type="number"
+                value={form.achieved}
+                onChange={(e) => setForm({ ...form, achieved: Number(e.target.value) })}
+              />
+              {errors.achieved && <p className="text-xs text-destructive">{errors.achieved}</p>}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="contact">Contact</Label>

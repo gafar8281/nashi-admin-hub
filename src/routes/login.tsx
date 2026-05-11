@@ -48,9 +48,9 @@ function LoginPage() {
     <main className="min-h-screen grid lg:grid-cols-2 bg-background">
       <section className="hidden lg:flex relative overflow-hidden bg-accent text-accent-foreground p-12 flex-col justify-between">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-full bg-primary grid place-items-center">
+          {/* <div className="h-10 w-10 rounded-full bg-primary grid place-items-center">
             <Gem className="h-5 w-5 text-primary-foreground" />
-          </div>
+          </div> */}
           <span className="font-display text-xl">Nashi Gold</span>
         </div>
         <div className="space-y-4 max-w-md">
@@ -124,9 +124,9 @@ function LoginPage() {
 
             <Button type="submit" className="w-full">Sign in</Button>
 
-            <p className="text-xs text-muted-foreground text-center">
+            {/* <p className="text-xs text-muted-foreground text-center">
               Demo credentials — username: <strong>admin</strong>, password: <strong>admin</strong>
-            </p>
+            </p> */}
           </form>
         </div>
       </section>

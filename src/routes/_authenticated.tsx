@@ -14,7 +14,8 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from "@/components/ui/sidebar";
-import { Button } from "@/components/ui/button";
+// import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import { useAuth } from "@/context/AuthContext";
 import { useTheme } from "@/context/ThemeContext";
 import { toast } from "sonner";
@@ -50,17 +51,17 @@ function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader>
-        <div className="flex items-center gap-2 px-2 py-3">
-          <div className="h-9 w-9 rounded-full bg-primary grid place-items-center shrink-0">
+      {/* <SidebarHeader> */}
+      <div className="flex items-center gap-2 px-2 py-3">
+        {/* <div className="h-9 w-9 rounded-full bg-primary grid place-items-center shrink-0">
             <Gem className="h-4 w-4 text-primary-foreground" />
-          </div>
-          <div className="leading-tight overflow-hidden">
+          </div> */}
+        {/* <div className="leading-tight overflow-hidden">
             <div className="font-display text-base">Nashi Gold</div>
             <div className="text-[10px] uppercase tracking-widest opacity-60">Admin</div>
-          </div>
-        </div>
-      </SidebarHeader>
+          </div> */}
+      </div>
+      {/* </SidebarHeader> */}
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Manage</SidebarGroupLabel>
@@ -105,9 +106,11 @@ function TopBar() {
       <div className="flex-1 min-w-0">
         <h1 className="font-display text-lg truncate">{current?.label ?? "Admin"}</h1>
       </div>
-      <Button variant="ghost" size="icon" onClick={toggle} aria-label="Toggle theme">
-        {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-      </Button>
+      <div className="flex items-center space-x-2">
+        <Sun className="h-4 w-4 text-muted-foreground" />
+        <Switch id="theme-mode" checked={theme === "dark"} onCheckedChange={toggle} aria-label="Toggle theme" />
+        <Moon className="h-4 w-4 text-muted-foreground" />
+      </div>
       <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-border">
         <div className="h-8 w-8 rounded-full bg-primary/20 text-primary grid place-items-center text-sm font-semibold">
           {(username ?? "A").slice(0, 1).toUpperCase()}
