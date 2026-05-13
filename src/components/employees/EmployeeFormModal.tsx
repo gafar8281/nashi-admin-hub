@@ -15,14 +15,16 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
 import { BRANCHES, type Branch, type Employee } from "@/types";
 
+const branchEnum = z.enum(BRANCHES as unknown as [Branch, ...Branch[]]);
+
 const schema = z.object({
   name: z.string().trim().min(2, "Name is required").max(80),
   jobTitle: z.string().trim().min(2, "Job title is required").max(60),
-  branch: z.enum(["Downtown", "Marina", "Old City"]),
+  branch: branchEnum,
   monthlyTarget: z.number().min(0, "Must be ≥ 0").max(10_000_000),
   achieved: z.number().min(0, "Must be ≥ 0"),
-  email: z.string().trim().email("Invalid email").max(120),
-  contact: z.string().trim().min(5, "Contact is required").max(30),
+  email: z.string().trim().email("Invalid email").max(120).optional().or(z.literal("")),
+  contact: z.string().trim().min(5, "Contact is required").max(30).optional().or(z.literal("")),
   password: z.string().min(4, "At least 4 characters").max(60),
 });
 
@@ -36,7 +38,7 @@ interface Props {
 const empty = {
   name: "",
   jobTitle: "Salesman",
-  branch: "Downtown" as Branch,
+  branch: "H1" as Branch,
   monthlyTarget: 180000,
   achieved: 0,
   email: "",

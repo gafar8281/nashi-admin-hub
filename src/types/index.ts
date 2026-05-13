@@ -1,6 +1,21 @@
-export type Branch = "Downtown" | "Marina" | "Old City";
+export const BRANCHES = [
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "H5",
+  "H6",
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "D1",
+  "D2",
+  "D3",
+  "D5",
+] as const;
 
-export const BRANCHES: Branch[] = ["Downtown", "Marina", "Old City"];
+export type Branch = (typeof BRANCHES)[number];
 
 export interface Employee {
   id: string;
@@ -20,6 +35,8 @@ export interface AttendanceRecord {
   id: string;
   employeeId: string;
   date: string; // YYYY-MM-DD
+  /** From Firestore when present; aids sorting / display. */
+  dateISO?: string;
   checkIn: string | null; // HH:MM
   checkOut: string | null; // HH:MM
   status: AttendanceStatus;

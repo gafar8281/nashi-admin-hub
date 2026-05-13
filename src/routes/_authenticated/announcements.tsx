@@ -31,7 +31,14 @@ const schema = z.object({
 });
 
 function AnnouncementsPage() {
-  const { announcements, addAnnouncement, updateAnnouncement, deleteAnnouncement } = useData();
+  const {
+    announcements,
+    announcementsLoading,
+    announcementsError,
+    addAnnouncement,
+    updateAnnouncement,
+    deleteAnnouncement,
+  } = useData();
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<Announcement | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
@@ -60,26 +67,34 @@ function AnnouncementsPage() {
     setConfirmSave(true);
   };
 
-  const confirmSubmit = () => {
+  const confirmSubmit = async () => {
     if (!pending) return;
-    if (editing) {
-      updateAnnouncement(editing.id, pending);
-      toast.success("Announcement updated");
-    } else {
-      addAnnouncement(pending);
-      toast.success("Announcement published");
+    try {
+      if (editing) {
+        await updateAnnouncement(editing.id, pending);
+        toast.success("Announcement updated");
+      } else {
+        await addAnnouncement(pending);
+        toast.success("Announcement published");
+      }
+      setConfirmSave(false);
+      setPending(null);
+      setOpen(false);
+      setEditing(null);
+    } catch {
+      /* errors toasted in DataContext */
     }
-    setConfirmSave(false);
-    setPending(null);
-    setOpen(false);
-    setEditing(null);
   };
 
-  const onDelete = () => {
+  const onDelete = async () => {
     if (!deleteId) return;
-    deleteAnnouncement(deleteId);
-    toast.success("Announcement deleted");
-    setDeleteId(null);
+    try {
+      await deleteAnnouncement(deleteId);
+      toast.success("Announcement deleted");
+      setDeleteId(null);
+    } catch {
+      /* errors toasted in DataContext */
+    }
   };
 
   return (
@@ -87,7 +102,14 @@ function AnnouncementsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="font-display text-3xl">Announcements</h2>
-          <p className="text-muted-foreground mt-1">Updates broadcast to all branches.</p>
+          <p className="text-muted-foreground mt-1">
+            {announcementsLoading
+              ? "Loading announcements…"
+              : "Updates broadcast to all branches."}
+          </p>
+          {announcementsError && (
+            <p className="text-sm text-destructive mt-1">{announcementsError}</p>
+          )}
         </div>
         <Button onClick={() => { setEditing(null); setOpen(true); }}>
           <Plus className="h-4 w-4" />New announcement

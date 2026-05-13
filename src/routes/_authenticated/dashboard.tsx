@@ -20,7 +20,14 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 function DashboardPage() {
-  const { employees, attendance, announcements } = useData();
+  const {
+    employees,
+    employeesLoading,
+    employeesError,
+    attendance,
+    attendanceLoading,
+    announcements,
+  } = useData();
 
   const today = new Date().toISOString().slice(0, 10);
   const presentToday = attendance.filter((a) => a.date === today && a.status !== "Absent").length;
@@ -47,13 +54,38 @@ function DashboardPage() {
         <p className="text-muted-foreground mt-1">
           A snapshot of your team, their performance, and the latest news.
         </p>
+        {employeesLoading && (
+          <p className="text-sm text-muted-foreground mt-2">Loading employee data…</p>
+        )}
+        {employeesError && (
+          <p className="text-sm text-destructive mt-2" role="alert">
+            {employeesError}
+          </p>
+        )}
+        {attendanceLoading && (
+          <p className="text-sm text-muted-foreground mt-2">Loading attendance…</p>
+        )}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard label="Total Employees" value={employees.length} icon={Users} />
-        <StatCard label="Present Today" value={presentToday} icon={CheckCircle2} accent="success" hint={`out of ${employees.length}`} />
+        <StatCard
+          label="Present Today"
+          value={attendanceLoading ? "—" : presentToday}
+          icon={CheckCircle2}
+          accent="success"
+          hint={
+            attendanceLoading ? "Loading attendance…" : `out of ${employees.length}`
+          }
+        />
         <StatCard label="Branches" value={BRANCHES.length} icon={Building2} accent="warning" />
-        <StatCard label="Target Achievement" value={`${achievementPct}%`} icon={TrendingUp} accent="primary" hint={`AED ${totalAchieved.toLocaleString()} / ${totalTarget.toLocaleString()}`} />
+        <StatCard
+          label="Target Achievement"
+          value={`${achievementPct}%`}
+          icon={TrendingUp}
+          accent="primary"
+          hint={`SAR ${totalAchieved.toLocaleString()} / ${totalTarget.toLocaleString()}`}
+        />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -61,7 +93,7 @@ function DashboardPage() {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="font-display text-xl">Branch performance</h3>
-              <p className="text-sm text-muted-foreground">Monthly target vs achieved (AED)</p>
+              <p className="text-sm text-muted-foreground">Monthly target vs achieved (SAR)</p>
             </div>
             <Award className="h-5 w-5 text-primary" />
           </div>
@@ -70,14 +102,27 @@ function DashboardPage() {
               <BarChart data={branchData} margin={{ left: -10 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                 <XAxis dataKey="branch" stroke="var(--muted-foreground)" fontSize={12} />
-                <YAxis stroke="var(--muted-foreground)" fontSize={12} tickFormatter={(v) => `${v / 1000}k`} />
+                <YAxis
+                  stroke="var(--muted-foreground)"
+                  fontSize={12}
+                  tickFormatter={(v) => `${v / 1000}k`}
+                />
                 <Tooltip
-                  contentStyle={{ background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8 }}
-                  formatter={(v: number) => `AED ${v.toLocaleString()}`}
+                  contentStyle={{
+                    background: "var(--popover)",
+                    border: "1px solid var(--border)",
+                    borderRadius: 8,
+                  }}
+                  formatter={(v: number) => `SAR ${v.toLocaleString()}`}
                 />
                 <Legend />
                 <Bar dataKey="target" fill="var(--chart-3)" name="Target" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="achieved" fill="var(--chart-1)" name="Achieved" radius={[6, 6, 0, 0]} />
+                <Bar
+                  dataKey="achieved"
+                  fill="var(--chart-1)"
+                  name="Achieved"
+                  radius={[6, 6, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
