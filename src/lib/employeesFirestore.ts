@@ -1,5 +1,5 @@
 import type { QueryDocumentSnapshot } from "firebase/firestore";
-import type { Branch, Employee } from "@/types";
+import type { Branch, Employee, TargetUnit } from "@/types";
 import { BRANCHES } from "@/types";
 
 export const EMPLOYEES_COLLECTION = "nashigold-employee-data";
@@ -14,6 +14,7 @@ export interface FirestoreEmployeeDoc {
   job_title?: string;
   monthly_target?: unknown;
   name?: string;
+  target_unit?: unknown;
   /** Plain string; also see {@link passwordFromDoc} for alternate shapes. */
   password?: unknown;
   Password?: unknown;
@@ -74,6 +75,15 @@ export function normalizeBranch(raw: unknown): Branch {
   return "H1";
 }
 
+export function normalizeTargetUnit(raw: unknown): TargetUnit {
+  const s = typeof raw === "string" ? raw.trim() : "";
+  if (!s) return "SAR";
+  const lower = s.toLowerCase();
+  if (lower === "sar") return "SAR";
+  if (lower === "grams" || lower === "gram") return "Grams";
+  return "SAR";
+}
+
 export function docToEmployee(doc: QueryDocumentSnapshot): Employee {
   const data = doc.data() as FirestoreEmployeeDoc;
   const id = str(data.id, doc.id);
@@ -83,6 +93,7 @@ export function docToEmployee(doc: QueryDocumentSnapshot): Employee {
     jobTitle: str(data.job_title, ""),
     branch: normalizeBranch(data.branch),
     monthlyTarget: num(data.monthly_target, 0),
+    targetUnit: normalizeTargetUnit(data.target_unit),
     achieved: num(data.target_achieved, 0),
     email: str(data.email, ""),
     contact: str(data.contact, ""),
@@ -98,6 +109,7 @@ export function employeeDocumentPayload(e: Employee): Record<string, unknown> {
     email: e.email,
     job_title: e.jobTitle,
     monthly_target: e.monthlyTarget,
+    target_unit: e.targetUnit,
     name: e.name,
     password: e.password,
     target_achieved: e.achieved,
@@ -110,6 +122,7 @@ export function partialEmployeeToFirestore(patch: Partial<Employee>): Record<str
   if (patch.jobTitle !== undefined) out.job_title = patch.jobTitle;
   if (patch.branch !== undefined) out.branch = patch.branch;
   if (patch.monthlyTarget !== undefined) out.monthly_target = patch.monthlyTarget;
+  if (patch.targetUnit !== undefined) out.target_unit = patch.targetUnit;
   if (patch.achieved !== undefined) out.target_achieved = patch.achieved;
   if (patch.email !== undefined) out.email = patch.email;
   if (patch.contact !== undefined) out.contact = patch.contact;

@@ -184,7 +184,7 @@ function EmployeesPage() {
                           <span className="text-xs text-muted-foreground w-9">{pct}%</span>
                         </div>
                         <div className="text-[11px] text-muted-foreground mt-1">
-                          SAR {e.achieved.toLocaleString()} / {e.monthlyTarget.toLocaleString()}
+                          {e.targetUnit} {e.achieved.toLocaleString()} / {e.monthlyTarget.toLocaleString()}
                         </div>
                       </TableCell>
                       <TableCell className="text-muted-foreground">{e.email}</TableCell>

@@ -17,12 +17,16 @@ export const BRANCHES = [
 
 export type Branch = (typeof BRANCHES)[number];
 
+export const TARGET_UNITS = ["SAR", "Grams"] as const;
+export type TargetUnit = (typeof TARGET_UNITS)[number];
+
 export interface Employee {
   id: string;
   jobTitle: string;
   name: string;
   branch: Branch;
   monthlyTarget: number;
+  targetUnit: TargetUnit;
   achieved: number;
   email: string;
   contact: string;

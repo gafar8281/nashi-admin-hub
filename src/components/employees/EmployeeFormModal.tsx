@@ -13,15 +13,17 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ConfirmationModal } from "@/components/shared/ConfirmationModal";
-import { BRANCHES, type Branch, type Employee } from "@/types";
+import { BRANCHES, TARGET_UNITS, type Branch, type Employee, type TargetUnit } from "@/types";
 
 const branchEnum = z.enum(BRANCHES as unknown as [Branch, ...Branch[]]);
+const targetUnitEnum = z.enum(TARGET_UNITS as unknown as [TargetUnit, ...TargetUnit[]]);
 
 const schema = z.object({
   name: z.string().trim().min(2, "Name is required").max(80),
   jobTitle: z.string().trim().min(2, "Job title is required").max(60),
   branch: branchEnum,
   monthlyTarget: z.number().min(0, "Must be ≥ 0").max(10_000_000),
+  targetUnit: targetUnitEnum,
   achieved: z.number().min(0, "Must be ≥ 0"),
   email: z.string().trim().email("Invalid email").max(120).optional().or(z.literal("")),
   contact: z.string().trim().min(5, "Contact is required").max(30).optional().or(z.literal("")),
@@ -40,6 +42,7 @@ const empty = {
   jobTitle: "Salesman",
   branch: "H1" as Branch,
   monthlyTarget: 180000,
+  targetUnit: "SAR" as TargetUnit,
   achieved: 0,
   email: "",
   contact: "",
@@ -61,6 +64,7 @@ export function EmployeeFormModal({ open, onOpenChange, employee, onSubmit }: Pr
             jobTitle: employee.jobTitle,
             branch: employee.branch,
             monthlyTarget: employee.monthlyTarget,
+            targetUnit: employee.targetUnit,
             achieved: employee.achieved,
             email: employee.email,
             contact: employee.contact,
@@ -122,7 +126,7 @@ export function EmployeeFormModal({ open, onOpenChange, employee, onSubmit }: Pr
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="target">Monthly target (SAR)</Label>
+              <Label htmlFor="target">Monthly target ({form.targetUnit})</Label>
               <Input
                 id="target"
                 type="number"
@@ -130,9 +134,24 @@ export function EmployeeFormModal({ open, onOpenChange, employee, onSubmit }: Pr
                 onChange={(e) => setForm({ ...form, monthlyTarget: Number(e.target.value) })}
               />
               {errors.monthlyTarget && <p className="text-xs text-destructive">{errors.monthlyTarget}</p>}
+              <div className="space-y-1.5 pt-1">
+                <Label>Target unit</Label>
+                <Select
+                  value={form.targetUnit}
+                  onValueChange={(v) => setForm({ ...form, targetUnit: v as TargetUnit })}
+                >
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {TARGET_UNITS.map((u) => (
+                      <SelectItem key={u} value={u}>{u}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {errors.targetUnit && <p className="text-xs text-destructive">{errors.targetUnit}</p>}
+              </div>
             </div>
             <div className="space-y-1.5">
-              <Label htmlFor="achieved">Achieved (SAR)</Label>
+              <Label htmlFor="achieved">Achieved ({form.targetUnit})</Label>
               <Input
                 id="achieved"
                 type="number"
