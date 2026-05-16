@@ -1,14 +1,14 @@
 import type { Announcement, AttendanceRecord, Employee } from "@/types";
 
 export const seedEmployees: Employee[] = [
-  { id: "NG-001", jobTitle: "Senior Salesman", name: "Aarav Mehta", branch: "Downtown", monthlyTarget: 250000, achieved: 198000, email: "aarav@nashigold.com", contact: "+971 50 123 4567", password: "aarav@123" },
-  { id: "NG-002", jobTitle: "Salesman", name: "Priya Nair", branch: "Downtown", monthlyTarget: 180000, achieved: 165000, email: "priya@nashigold.com", contact: "+971 50 234 5678", password: "priya@123" },
-  { id: "NG-003", jobTitle: "Branch Manager", name: "Rahul Verma", branch: "Marina", monthlyTarget: 320000, achieved: 305000, email: "rahul@nashigold.com", contact: "+971 50 345 6789", password: "rahul@123" },
-  { id: "NG-004", jobTitle: "Salesman", name: "Sara Khan", branch: "Marina", monthlyTarget: 180000, achieved: 142000, email: "sara@nashigold.com", contact: "+971 50 456 7890", password: "sara@123" },
-  { id: "NG-005", jobTitle: "Senior Salesman", name: "Karan Singh", branch: "Old City", monthlyTarget: 250000, achieved: 261000, email: "karan@nashigold.com", contact: "+971 50 567 8901", password: "karan@123" },
-  { id: "NG-006", jobTitle: "Salesman", name: "Layla Ahmed", branch: "Old City", monthlyTarget: 180000, achieved: 120000, email: "layla@nashigold.com", contact: "+971 50 678 9012", password: "layla@123" },
-  { id: "NG-007", jobTitle: "Salesman", name: "Vikram Patel", branch: "Downtown", monthlyTarget: 180000, achieved: 175000, email: "vikram@nashigold.com", contact: "+971 50 789 0123", password: "vikram@123" },
-  { id: "NG-008", jobTitle: "Salesman", name: "Noor Hassan", branch: "Marina", monthlyTarget: 180000, achieved: 158000, email: "noor@nashigold.com", contact: "+971 50 890 1234", password: "noor@123" },
+  { id: "NG-001", jobTitle: "Senior Salesman", name: "Aarav Mehta", branch: "H1", monthlyTarget: 250000, targetUnit: "SAR", achieved: 198000, email: "aarav@nashigold.com", contact: "+971 50 123 4567", password: "aarav@123" },
+  { id: "NG-002", jobTitle: "Salesman", name: "Priya Nair", branch: "H2", monthlyTarget: 180000, targetUnit: "SAR", achieved: 165000, email: "priya@nashigold.com", contact: "+971 50 234 5678", password: "priya@123" },
+  { id: "NG-003", jobTitle: "Branch Manager", name: "Rahul Verma", branch: "M1", monthlyTarget: 320000, targetUnit: "SAR", achieved: 305000, email: "rahul@nashigold.com", contact: "+971 50 345 6789", password: "rahul@123" },
+  { id: "NG-004", jobTitle: "Salesman", name: "Sara Khan", branch: "M2", monthlyTarget: 180000, targetUnit: "SAR", achieved: 142000, email: "sara@nashigold.com", contact: "+971 50 456 7890", password: "sara@123" },
+  { id: "NG-005", jobTitle: "Senior Salesman", name: "Karan Singh", branch: "D1", monthlyTarget: 250000, targetUnit: "SAR", achieved: 261000, email: "karan@nashigold.com", contact: "+971 50 567 8901", password: "karan@123" },
+  { id: "NG-006", jobTitle: "Salesman", name: "Layla Ahmed", branch: "D2", monthlyTarget: 180000, targetUnit: "SAR", achieved: 120000, email: "layla@nashigold.com", contact: "+971 50 678 9012", password: "layla@123" },
+  { id: "NG-007", jobTitle: "Salesman", name: "Vikram Patel", branch: "H3", monthlyTarget: 180000, targetUnit: "SAR", achieved: 175000, email: "vikram@nashigold.com", contact: "+971 50 789 0123", password: "vikram@123" },
+  { id: "NG-008", jobTitle: "Salesman", name: "Noor Hassan", branch: "D5", monthlyTarget: 180000, targetUnit: "SAR", achieved: 158000, email: "noor@nashigold.com", contact: "+971 50 890 1234", password: "noor@123" },
 ];
 
 function pad(n: number) { return n.toString().padStart(2, "0"); }
